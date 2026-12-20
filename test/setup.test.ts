@@ -4,7 +4,7 @@ import packageJson from '../package.json' with {type: 'json'};
 import {setup} from '../src/cli/setup.ts';
 import {getInstruction, readDocument} from '../src/documents.ts';
 import {setupGuidelines} from '../src/setup.ts';
-import {pathExistsSync, readFileSafe} from '../src/utils.ts';
+import {pathExistsSync, readFileSafe, writeJsonFile} from '../src/utils.ts';
 import {enterTemporaryDirectory, leaveTemporaryDirectory, runWithAnswers} from './helpers.ts';
 
 // eslint-disable-next-line vitest/prefer-import-in-mock -- The mock doesn't follow the module types
@@ -15,10 +15,7 @@ const EXISTING_AGENTS_FILE_CONTENT = '# Project\n';
 const NO_EXTRA_SECTIONS = ['extra sections', []] as const;
 
 const writeVuePackageJson = (directory = '.') =>
-  fs.writeFile(
-    path.join(directory, 'package.json'),
-    JSON.stringify({devDependencies: {vue: '3.5.0'}}),
-  );
+  writeJsonFile(path.join(directory, 'package.json'), {devDependencies: {vue: '3.5.0'}});
 
 const tag = `${packageJson.name}@${packageJson.version}`;
 

@@ -22,8 +22,6 @@ type Answer = readonly [
 
 const pendingAnswers: Answer[] = [];
 
-const initialDirectory = process.cwd();
-
 const ask = async (options: PromptOptions) => {
   const [expectedMessage, answerOrGetAnswer] = pendingAnswers.shift() || [];
   if (expectedMessage == null) {
@@ -60,6 +58,8 @@ export const runWithAnswers = async (command: () => Promise<void>, answers: Answ
 export const enterTemporaryDirectory = async () => {
   process.chdir(await fs.mkdtemp(path.join(os.tmpdir(), 'ai-guidelines-')));
 };
+
+const initialDirectory = process.cwd();
 
 export const leaveTemporaryDirectory = async () => {
   const temporaryDirectory = process.cwd();

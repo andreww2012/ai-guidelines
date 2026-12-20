@@ -4,9 +4,10 @@ import {toForwardSlashes} from 'utilery/path';
 import {exec} from 'utilery/server';
 
 export {arrayIncludes} from 'utilery/array';
+export {allKeyed} from 'utilery/async';
 export {type MaybeFn, maybeCall} from 'utilery/function';
 export {invariant} from 'utilery/misc';
-export {exec, pathExistsSync, readFileSafe, readJsonFileSafe} from 'utilery/server';
+export {exec, pathExistsSync, readFileSafe, readJsonFileSafe, writeJsonFile} from 'utilery/server';
 export {allUnionMembers} from 'utilery/ts';
 export type {MaybePromise} from 'utilery/types';
 
@@ -17,7 +18,7 @@ export const toRelativeLink = (directory: string, filePath: string) => {
 };
 
 export const hasUncommittedChanges = async (filePath: string) => {
-  // Fails if it's not a git repository or git is not installed
+  // The command fails outside of a git repository or if git is not installed
   const [, result] = await attemptAsync(() =>
     exec('git', ['status', '--porcelain', '--', filePath]),
   );

@@ -57,19 +57,19 @@ export const setupGuidelines = async ({
   const extraSections = extraSectionsFromOptions || (await detectExtraSections(cwd));
   const absoluteGuidelinesPath = path.resolve(cwd, guidelinesPath);
   if (link === 'local') {
-    const [content] = await Promise.all([
+    const [guidelinesContent] = await Promise.all([
       readDocument('guidelines', {extraSections}),
       fs.mkdir(path.dirname(absoluteGuidelinesPath), {recursive: true}),
     ]);
-    await fs.writeFile(absoluteGuidelinesPath, content, {flag: 'wx'});
+    await fs.writeFile(absoluteGuidelinesPath, guidelinesContent, {flag: 'wx'});
   }
 
+  const agentsFilePath = path.join(cwd, AGENTS_FILE);
+  const agentsFileContent = await readFileSafe(agentsFilePath);
   const instruction =
     link === 'local'
       ? getInstruction(toRelativeLink(cwd, absoluteGuidelinesPath))
       : getInstruction(undefined, extraSections);
-  const agentsFilePath = path.join(cwd, AGENTS_FILE);
-  const agentsFileContent = await readFileSafe(agentsFilePath);
   await fs.writeFile(
     agentsFilePath,
     agentsFileContent == null ? instruction : `${instruction}\n${agentsFileContent}`,

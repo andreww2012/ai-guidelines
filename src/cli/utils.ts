@@ -3,7 +3,7 @@ import {pathExistsSync} from '../utils.ts';
 
 export class AbortError extends Error {
   constructor(
-    // eslint-disable-next-line unicorn/prefer-options-parameter -- Fine
+    // eslint-disable-next-line unicorn/prefer-options-parameter -- Same parameters as in `Error`
     message = 'Aborted',
     options?: ErrorOptions,
   ) {

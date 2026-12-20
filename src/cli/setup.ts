@@ -4,8 +4,6 @@ import {AGENTS_FILE, detectExtraSections, setupGuidelines} from '../setup.ts';
 import {pathExistsSync} from '../utils.ts';
 import {AbortError, confirmProjectRoot, handleCancel} from './utils.ts';
 
-const DEFAULT_GUIDELINES_PATH = getDocumentPath('guidelines');
-
 const confirmPrepending = async () => {
   const shouldPrepend = handleCancel(
     await prompts.confirm({
@@ -16,6 +14,8 @@ const confirmPrepending = async () => {
     throw new AbortError();
   }
 };
+
+const DEFAULT_GUIDELINES_PATH = getDocumentPath('guidelines');
 
 export const setup = async () => {
   prompts.intro('Set up the AI guidelines');
@@ -44,8 +44,8 @@ export const setup = async () => {
             message: 'Where to save the guidelines?',
             placeholder: DEFAULT_GUIDELINES_PATH,
             defaultValue: DEFAULT_GUIDELINES_PATH,
-            validate: (value) =>
-              pathExistsSync(value || DEFAULT_GUIDELINES_PATH)
+            validate: (enteredPath) =>
+              pathExistsSync(enteredPath || DEFAULT_GUIDELINES_PATH)
                 ? 'The file already exists. To update it, use the `update` command'
                 : undefined,
           }),

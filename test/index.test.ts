@@ -3,14 +3,10 @@ import path from 'node:path';
 import {findExtraSections} from '../src/documents.ts';
 import {EXTRA_SECTIONS, getInstruction, readDocument} from '../src/index.ts';
 
-const LEADING_SPACES_REGEX = /^ +/gm;
-
-const HEADING_REGEX = /^#+ .+$/gm;
-
-const SEVERAL_BLANK_LINES_REGEX = /\n{3}/;
-
 const readProjectFile = (fileName: string) =>
   fs.readFile(path.join(import.meta.dirname, '..', fileName), 'utf8');
+
+const LEADING_SPACES_REGEX = /^ +/gm;
 
 describe('getInstruction', () => {
   it('matches the instruction in AGENTS.md', async () => {
@@ -31,6 +27,10 @@ describe('getInstruction', () => {
     );
   });
 });
+
+const HEADING_REGEX = /^#+ .+$/gm;
+
+const SEVERAL_BLANK_LINES_REGEX = /\n{3}/;
 
 describe('readDocument', () => {
   it('puts the extra sections into the places marked for them', async () => {
