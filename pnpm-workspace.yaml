@@ -20,23 +20,18 @@ trustPolicyIgnoreAfter: 43200 # 30 days in minutes
 trustPolicyExclude: []
 
 audit:
-  ignore: # []
-    # `http-cache-semantics` from `eslint-config-un` has no patched version yet
-    - GHSA-ch52-4w7c-c8xp
-    # `picomatch` from dev tools has no patched version yet
-    # cspell:disable-next-line
-    - GHSA-fc5q-39xc-vjpf
+  ignore: []
   ignorePrune: true
 
 allowBuilds:
-  lefthook@2.2.4: true
+  lefthook@2.3.3: true
 
-  esbuild: false
   unrs-resolver: false
 
-dedupePeers: true
 strictPeerDependencies: false
 
-peerDependencyRules:
-  allowedVersions:
-    eslint-plugin-markdown-preferences@0.43.0>@eslint/markdown: '>=7.4.0'
+overrides:
+  eslint-plugin-markdown-preferences@0.43.0>@eslint/markdown:peer: '>=7.4.0'
+  # TODO remove after https://github.com/npm/pacote/pull/561 is released and installed here
+  # `tar` 7 has high severity advisories with no fix
+  tar@<8.0.2: ^8.0.2

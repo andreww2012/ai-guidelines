@@ -53,7 +53,6 @@
     "eslint:inspect": "eslint-config-inspector --open false",
     "eslint": "eslint --cache",
     "ts": "tsc --noEmit",
-    "ts6": "tsc6 --noEmit",
     "knip:main": "knip --no-progress",
     "knip:cycles": "knip --no-progress --cycles --reporter cycles",
     "knip": "nr \"/^knip:.+$/\"",
@@ -78,35 +77,35 @@
     "consola": "3.4.2"
   },
   "devDependencies": {
-    "@all-contributors/cli": "7.1.0",
+    "@all-contributors/cli": "7.2.1",
     "@andreww2012/commitlint-config": "0.2.0",
     "@andreww2012/cspell-config": "0.0.1",
     "@andreww2012/npm-check-updates-config": "0.1.1",
     "@antfu/ni": "30.6.0",
     "@arethetypeswrong/core": "0.18.5",
-    "@changesets/changelog-github": "1.0.1",
-    "@changesets/cli": "3.0.3",
-    "@commitlint/cli": "21.2.4",
+    "@changesets/changelog-github": "2.0.1",
+    "@changesets/cli": "3.2.0",
+    "@commitlint/cli": "21.3.0",
     "@eslint/config-inspector": "3.5.0",
-    "@types/node": "24.19.4",
+    "@types/node": "24.19.5",
+    "@typescript/native": "npm:typescript@7.1.2",
     "@vitest/coverage-v8": "5.1.2",
     "@vitest/eslint-plugin": "1.6.28",
     "@vitest/ui": "5.1.2",
     "actions-up": "2.1.0",
-    "cspell": "10.5.2",
-    "eslint": "10.15.0",
+    "cspell": "10.7.0",
+    "eslint": "10.17.0",
     "eslint-config-un": "1.0.0-rc.8",
     "eslint-plugin-github-action": "0.5.0",
     "eslint-plugin-sentences-per-line": "0.1.6",
     "eslint-plugin-sonarjs": "4.2.3",
-    "knip": "6.48.0",
-    "lefthook": "2.2.4",
+    "knip": "6.57.0",
+    "lefthook": "2.3.3",
     "npm-check-updates": "23.1.1",
-    "oxfmt": "0.80.0",
+    "oxfmt": "0.83.0",
     "publint": "0.3.25",
-    "tsdown": "0.23.7",
+    "tsdown": "0.23.11",
     "typescript": "npm:@typescript/typescript6@6.0.2",
-    "typescript7": "npm:typescript@7.1.0-beta",
     "utilery": "0.4.0",
     "vitest": "5.1.2"
   },
@@ -116,7 +115,7 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.24.0"
+      "version": "12.30.1"
     }
   }
 }

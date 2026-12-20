@@ -15,13 +15,13 @@ runs:
       shell: bash
       run: echo "version=$(jq -r '.devEngines.packageManager.version' package.json)" >> "$GITHUB_OUTPUT"
     - name: Setup pnpm
-      uses: pnpm/action-setup@v6.1.0
+      uses: pnpm/action-setup@v6.1.1
       with:
         # TODO remove the explicit version after
         # https://github.com/pnpm/action-setup/issues/227 is fixed
         version: ${{ steps.pnpm-version.outputs.version }}
     - name: Setup Node.js
-      uses: actions/setup-node@v7.1.0
+      uses: actions/setup-node@v7.2.0
       with:
         cache: pnpm
         node-version: ${{ inputs.node-version }}
