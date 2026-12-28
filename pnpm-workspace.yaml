@@ -41,6 +41,7 @@ minimumReleaseAgeExcludePrune: true
 trustPolicy: no-downgrade
 trustPolicyIgnoreAfter: 43200 # 30 days in minutes
 trustPolicyExclude: []
+trustPolicyExcludePrune: true
 
 audit:
   ignore: []
@@ -50,6 +51,14 @@ allowBuilds:
   lefthook@2.3.3: true
 
   unrs-resolver: false
+
+permissions:
+  unused: prune # Also applies to `allowBuilds`
+  rules: {}
+
+patchedDependencies:
+  unused: prune
+  rules: {}
 
 strictPeerDependencies: false
 
