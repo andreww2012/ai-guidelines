@@ -180,7 +180,7 @@ describe('setup', () => {
     await runWithAnswers(setup, [
       ['link the guidelines', 'local'],
       ['Where to save', '.agents/guidelines.md'],
-      ['extra sections', ({initialValues}) => initialValues || []],
+      ['extra sections', ({initialValues = []}) => initialValues],
     ]);
 
     await expect(readFileSafe('.agents/guidelines.md')).resolves.toBe(

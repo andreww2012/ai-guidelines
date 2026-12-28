@@ -27,6 +27,7 @@ const ask = async (options: PromptOptions) => {
   if (expectedMessage == null) {
     throw new Error(`Unexpected prompt: ${options.message}`);
   }
+
   expect(options.message).toContain(expectedMessage);
 
   const answer = await maybeCall(answerOrGetAnswer, options);

@@ -36,6 +36,9 @@ export default eslintConfig({
     nodeDependencies: {
       enforceAbsoluteVersion: true,
     },
+    stylistic: {
+      enforceBlankLineAfterBlocks: true,
+    },
     un: {
       overrides: {
         'un/no-type-assertion': 2,
@@ -44,7 +47,7 @@ export default eslintConfig({
       },
     },
     vitest: {
-      vitestGlobalsImporting: 'disallow',
+      useGlobalApis: 'always',
     },
   },
   extraConfigs: [

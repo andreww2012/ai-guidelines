@@ -70,6 +70,7 @@ export const setup = async () => {
   if (!hadAgentsFile && pathExistsSync(AGENTS_FILE)) {
     await confirmPrepending();
   }
+
   if (guidelinesPath && pathExistsSync(guidelinesPath)) {
     throw new AbortError(`${guidelinesPath} already exists`);
   }
