@@ -8,6 +8,9 @@ For example, "Communication and writing" rules apply to your output, docs and co
 
 ## Meta
 
+**CRITICAL:** Follow these guidelines and other `AGENTS.md`-like instructions until the very end of the session.
+If their text is no longer in your context (for example, after session compaction), read them again.
+
 Don't report how extensively you've verified/tested your work - if you feel the need to say it, say it *very* briefly.
 
 Don't mention that you followed these guidelines or any other instruction unless it's very important: that is implied.
@@ -155,7 +158,8 @@ For example, a utility that does the same as `typeof x === 'number'` is not wort
 - Don't use `satisfies T` if the regular type annotation (`: T`) would work the same.
 - Use `as const` sparingly, only when really necessary.
 - Use descriptive names for type parameters: `Value`, `Key`, `Item`, `Element`, `Length`, etc. - NOT `T`, `U`, `V`, `K` and the like.
-- Beware that a type guard (`value is T`) also narrows the `false` branch.
+- Don't write a type predicate (`value is T`) if TypeScript infers the same one.
+- Beware that a type predicate also narrows the `false` branch.
   If a value that already has the type `T` fails the check, it becomes `never` there - this is likely not intended.
 
 ### Style
@@ -208,6 +212,9 @@ Keep Tailwind classes in markup, not in script strings: tools usually can't lint
 ### General
 
 Before implementing anything, check the repo's `.{agents,claude}` directories for relevant instructions/skills.
+
+Don't assume your commands run in `bash`.
+For example, on macOS the default shell is `zsh`, and its scripting rules are somewhat different.
 
 If someone points out a mistake you made, *proactively* check your changes and the related code for similar or related mistakes.
 
@@ -263,12 +270,14 @@ The main rule: use a more casual, less formal writing style.
 
 - Before you write, read the project's contribution rules (`CONTRIBUTING.md`, README, issue templates, AI policy, etc.).
 - If the project does not accept AI-generated contributions, warn the user about it and refuse to publish the content.
-- If the project has its own rules for marking AI content, follow them.
-  Otherwise, start the content with this preamble:
+- If the project says how to mark AI content, do it that way.
+  Otherwise, always start the content with this preamble, even if the project allows unmarked AI-generated content:
   ```md
-  > [!NOTE]
-  > This <issue|discussion|comment|...> was written by AI (<model name>, <harness>), <any additional relevant info>.
+  🤖 *This <issue|discussion|comment|...> was written by AI (<model name>, <harness>) on behalf of <@username or profile link>*, <any additional relevant info>
+
+  ---
   ```
+  Leave out the "on behalf of" part if you don't know on whose behalf you're writing, and the additional info if there is none.
 
 #### Audience
 

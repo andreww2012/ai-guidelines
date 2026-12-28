@@ -9,5 +9,5 @@
 - Don't end an element's text with whitespace, including a line break before the closing tag: Vue keeps it as a space, which some browsers show when the text is selected.
   The same goes for whitespace before an element that may not render or be visible (`v-if`, `v-show`, etc.): move the space inside it, like `{{ label }}<span v-if="..."> (optional)</span>`.
   If the element has nothing but text, also start the text right after the opening tag.
-- In runtime props declarations (not type-based), always set `required: true|false` explicitly.
+- In runtime props declarations (not type-based), always set `required: true|false` explicitly, and give every non-required prop a `default`.
 - Don't put HTML comments at the root of `<template>`: Vue keeps them only in dev mode, where they make the component a fragment.
