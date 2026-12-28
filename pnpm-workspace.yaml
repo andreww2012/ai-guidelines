@@ -13,6 +13,7 @@ minimumReleaseAge: 960 # 16 hours in minutes
 # Auto-adds too-new versions to the exclude list instead of prompting or failing
 minimumReleaseAgeStrict: false
 minimumReleaseAgeExclude:
+  - '@es-joy/jsdoccomment@1.2.15'
   - '@oxfmt/binding-android-arm-eabi@0.85.0'
   - '@oxfmt/binding-android-arm64@0.85.0'
   - '@oxfmt/binding-darwin-arm64@0.85.0'
@@ -33,7 +34,8 @@ minimumReleaseAgeExclude:
   - '@oxfmt/binding-win32-ia32-msvc@0.85.0'
   - '@oxfmt/binding-win32-x64-msvc@0.85.0'
   - oxfmt@0.85.0
-
+  - shell-quote@1.12.1
+  - tar@8.2.3
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
@@ -52,7 +54,6 @@ allowBuilds:
 strictPeerDependencies: false
 
 overrides:
-  eslint-plugin-markdown-preferences@0.43.0>@eslint/markdown:peer: '>=7.4.0'
   # TODO remove after https://github.com/npm/pacote/pull/561 is released and installed here
   # `tar` 7 has high severity advisories with no fix
   tar@<8.0.2: ^8.0.2
