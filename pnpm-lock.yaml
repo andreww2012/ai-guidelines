@@ -194,8 +194,8 @@ importers:
   .:
     dependencies:
       '@clack/prompts':
-        specifier: 1.9.0
-        version: 1.9.0
+        specifier: 1.9.1
+        version: 1.9.1
       cleye:
         specifier: 2.7.0
         version: 2.7.0
@@ -271,7 +271,7 @@ importers:
         version: 4.2.3(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))
       knip:
         specifier: 6.57.0
-        version: 6.57.0(@clack/prompts@1.9.0)
+        version: 6.57.0(@clack/prompts@1.9.1)
       lefthook:
         specifier: 2.3.3
         version: 2.3.3
@@ -457,12 +457,12 @@ packages:
     resolution: {integrity: sha512-IZOnD8uQMPUmVSYZcr7wKtZ31xDFuI1ftpAqZ7oHkKmy681jJstugmVqL/mlKU6s4CjC3r3gv2W9go6wancHPA==}
     engines: {node: ^22.11 || ^24 || >=26}
 
-  '@clack/core@1.6.0':
-    resolution: {integrity: sha512-4GZynIB2IIe431odxesswvWTCP6orvqd6e2b07b3VFWBQRqUqIHc/EPIZwFoKS692QBp+ooPuXKaJV8g4kXuYA==}
+  '@clack/core@1.6.1':
+    resolution: {integrity: sha512-/bJEvzXcgWuN0epIL1CEnGArWZFRa4wtLYKwI+yQzt/61sJUA6kpsF+Aj+bRIExVgmPBY5vC7ewMQGjMs+sKUg==}
     engines: {node: '>= 20.12.0'}
 
-  '@clack/prompts@1.9.0':
-    resolution: {integrity: sha512-tEj8X2No2A1c9NDnZECxiiJ8TP3vmFlN9tLlLeSaMqVW4tUmVG2R4qpv/eP4zymWxnymYLkLcIYVV0VcWj3RCQ==}
+  '@clack/prompts@1.9.1':
+    resolution: {integrity: sha512-5eV7ldegYWfCsRp0N0Bb0UnK2N8hTZsxb9KfidjIGPHb1Q6boPAV2IIHtytHPltB3DFlmCJ/LtYT6iesjSiaGg==}
     engines: {node: '>= 20.12.0'}
 
   '@commitlint/cli@21.3.0':
@@ -5435,7 +5435,7 @@ snapshots:
   '@all-contributors/cli@7.2.1':
     dependencies:
       '@all-contributors/contribution-types': 0.2.1
-      '@clack/prompts': 1.9.0
+      '@clack/prompts': 1.9.1
       eta: 4.6.0
       json-fixer: 1.6.15
       yargs: 18.2.0
@@ -5566,7 +5566,7 @@ snapshots:
       '@changesets/should-skip-package': 1.0.1
       '@changesets/types': 7.1.0
       '@changesets/write': 1.1.1
-      '@clack/prompts': 1.9.0
+      '@clack/prompts': 1.9.1
       '@manypkg/get-packages': 3.1.0
       '@pnpm/deps.graph-sequencer': 1100.0.1
       cac: 7.1.1
@@ -5638,15 +5638,15 @@ snapshots:
       human-id: 4.2.2
       yaml: 2.9.1
 
-  '@clack/core@1.6.0':
+  '@clack/core@1.6.1':
     dependencies:
       fast-string-width: 3.0.2
       fast-wrap-ansi: 0.2.2
       sisteransi: 2.0.0
 
-  '@clack/prompts@1.9.0':
+  '@clack/prompts@1.9.1':
     dependencies:
-      '@clack/core': 1.6.0
+      '@clack/core': 1.6.1
       fast-string-width: 3.0.2
       fast-wrap-ansi: 0.2.2
       sisteransi: 2.0.0
@@ -8404,11 +8404,11 @@ snapshots:
 
   format@0.2.2: {}
 
-  formatly@0.12.3(@clack/prompts@1.9.0):
+  formatly@0.12.3(@clack/prompts@1.9.1):
     dependencies:
       fd-package-json: 2.0.0
       package-manager-detector: 1.9.0
-      parse-standard-args: 0.3.0(@clack/prompts@1.9.0)
+      parse-standard-args: 0.3.0(@clack/prompts@1.9.1)
       tinyexec: 1.6.0
       zod: 4.6.7
     transitivePeerDependencies:
@@ -8719,9 +8719,9 @@ snapshots:
     dependencies:
       '@keyv/serialize': 1.1.1
 
-  knip@6.57.0(@clack/prompts@1.9.0):
+  knip@6.57.0(@clack/prompts@1.9.1):
     dependencies:
-      formatly: 0.12.3(@clack/prompts@1.9.0)
+      formatly: 0.12.3(@clack/prompts@1.9.1)
       get-tsconfig: 4.14.7
       globster: 1.0.2
       jiti: 2.7.0
@@ -9721,11 +9721,11 @@ snapshots:
       lines-and-columns: 2.0.4
       type-fest: 3.13.1
 
-  parse-standard-args@0.3.0(@clack/prompts@1.9.0):
+  parse-standard-args@0.3.0(@clack/prompts@1.9.1):
     dependencies:
       '@standard-schema/spec': 1.1.0
     optionalDependencies:
-      '@clack/prompts': 1.9.0
+      '@clack/prompts': 1.9.1
 
   parse-statements@1.0.11: {}
 

@@ -72,7 +72,7 @@
     "contrib:gen": "all-contributors generate"
   },
   "dependencies": {
-    "@clack/prompts": "1.9.0",
+    "@clack/prompts": "1.9.1",
     "cleye": "2.7.0",
     "consola": "3.4.2"
   },
