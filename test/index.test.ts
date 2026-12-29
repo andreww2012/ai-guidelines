@@ -69,13 +69,11 @@ describe('readDocument', () => {
     const content = await readDocument('guidelines', {excludedSections: ['hosting-platform']});
     const headings = content.match(HEADING_REGEX);
 
-    expect(headings).toStrictEqual(
-      expect.arrayContaining(['### TypeScript', '### Updating dependencies']),
-    );
+    expect(headings).toStrictEqual(expect.arrayContaining(['### TypeScript', '### Dependencies']));
     expect(headings).not.toContain('### Writing on the hosting platform');
     expect(headings).not.toContain('#### AI disclosure');
     expect(content).toContain(
-      '\n\n<!-- ai-guidelines section excluded: hosting-platform -->\n\n### Updating dependencies\n',
+      '\n\n<!-- ai-guidelines section excluded: hosting-platform -->\n\n### Dependencies\n',
     );
   });
 

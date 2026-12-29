@@ -9,7 +9,7 @@ export const DOCUMENTS = ['guidelines'] as const;
 export type DocumentName = (typeof DOCUMENTS)[number];
 
 /** Name of an optional section that is a part of the guidelines and can be left out of a copy */
-export type BuiltInSectionName = 'hosting-platform' | 'typescript' | 'updating-dependencies';
+export type BuiltInSectionName = 'dependencies' | 'hosting-platform' | 'typescript';
 
 /** Name of an optional section that is kept in its own file and can be added to the guidelines */
 export type ExtraSectionName = 'changesets' | 'frontend' | 'vue';
@@ -18,7 +18,7 @@ export type ExtraSectionName = 'changesets' | 'frontend' | 'vue';
 export const BUILT_IN_SECTIONS = allUnionMembers<BuiltInSectionName, {readonly: true}>()([
   'typescript',
   'hosting-platform',
-  'updating-dependencies',
+  'dependencies',
 ]);
 
 /** Names of all extra sections */
@@ -31,10 +31,10 @@ export const EXTRA_SECTIONS = allUnionMembers<ExtraSectionName, {readonly: true}
 /** Titles of the optional sections, which must match their headings */
 export const SECTION_TITLES: Readonly<Record<BuiltInSectionName | ExtraSectionName, string>> = {
   changesets: 'Changesets',
+  dependencies: 'Dependencies',
   frontend: 'Frontend',
   'hosting-platform': 'Writing on the hosting platform',
   typescript: 'TypeScript',
-  'updating-dependencies': 'Updating dependencies',
   vue: 'Vue',
 };
 

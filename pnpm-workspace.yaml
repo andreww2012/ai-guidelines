@@ -12,30 +12,7 @@ lockfile:
 minimumReleaseAge: 960 # 16 hours in minutes
 # Auto-adds too-new versions to the exclude list instead of prompting or failing
 minimumReleaseAgeStrict: false
-minimumReleaseAgeExclude:
-  - '@es-joy/jsdoccomment@1.2.15'
-  - '@oxfmt/binding-android-arm-eabi@0.85.0'
-  - '@oxfmt/binding-android-arm64@0.85.0'
-  - '@oxfmt/binding-darwin-arm64@0.85.0'
-  - '@oxfmt/binding-darwin-x64@0.85.0'
-  - '@oxfmt/binding-freebsd-x64@0.85.0'
-  - '@oxfmt/binding-linux-arm-gnueabihf@0.85.0'
-  - '@oxfmt/binding-linux-arm-musleabihf@0.85.0'
-  - '@oxfmt/binding-linux-arm64-gnu@0.85.0'
-  - '@oxfmt/binding-linux-arm64-musl@0.85.0'
-  - '@oxfmt/binding-linux-ppc64-gnu@0.85.0'
-  - '@oxfmt/binding-linux-riscv64-gnu@0.85.0'
-  - '@oxfmt/binding-linux-riscv64-musl@0.85.0'
-  - '@oxfmt/binding-linux-s390x-gnu@0.85.0'
-  - '@oxfmt/binding-linux-x64-gnu@0.85.0'
-  - '@oxfmt/binding-linux-x64-musl@0.85.0'
-  - '@oxfmt/binding-openharmony-arm64@0.85.0'
-  - '@oxfmt/binding-win32-arm64-msvc@0.85.0'
-  - '@oxfmt/binding-win32-ia32-msvc@0.85.0'
-  - '@oxfmt/binding-win32-x64-msvc@0.85.0'
-  - oxfmt@0.85.0
-  - shell-quote@1.12.1
-  - tar@8.2.3
+minimumReleaseAgeExclude: []
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
@@ -48,9 +25,7 @@ audit:
   ignorePrune: true
 
 allowBuilds:
-  lefthook@2.3.3: true
-
-  unrs-resolver: false
+  lefthook@2.3.3: true # Installs the git hooks
 
 permissions:
   unused: prune # Also applies to `allowBuilds`

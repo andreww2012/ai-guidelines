@@ -316,9 +316,17 @@ If the analysis is needed, put it in a separate section, and hide a long one in 
 
 If your text has package manager commands, prefer `pnpm`.
 
-### Updating dependencies
+### Dependencies
+
+If the project's package manager lets you choose which dependencies may run build scripts (for example, with `allowBuilds` in pnpm):
+
+- only allow them for packages that strictly need them, and only for specific versions, as few as possible (usually one or a few);
+- add a comment with the reason for every package you allow or deny.
+
+#### Updating dependencies
 
 If you're asked to update dependencies, update them one by one, but group closely related ones (like `vitest` and `@vitest/*`).
+If a minimum release age is enforced, you may make exceptions for specific versions, but first check them closely for signs of a supply chain attack, like new build scripts or obfuscated code.
 With each update, remove dependency rules that the new version no longer needs, like minimum release age exceptions, overrides, patches, etc.
 If there are several updates, you may commit each one, *but only them* - this is a deliberate exception to the rule against committing without being asked.
 

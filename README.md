@@ -6,7 +6,7 @@ Rules that not every project needs are in optional sections of two kinds, and a 
 - **Built-in sections** are for most projects:
   - TypeScript
   - Writing on the hosting platform
-  - Updating dependencies
+  - Dependencies
 - **Extra sections** are for some projects:
   - Frontend
   - Vue

@@ -184,7 +184,7 @@ describe('setup', () => {
 
     await expect(readFileSafe('.agents/guidelines.md')).resolves.toBe(
       await readDocument('guidelines', {
-        excludedSections: ['hosting-platform', 'updating-dependencies'],
+        excludedSections: ['hosting-platform', 'dependencies'],
       }),
     );
   });

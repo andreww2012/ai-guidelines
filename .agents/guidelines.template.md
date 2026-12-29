@@ -301,18 +301,26 @@ If your text has package manager commands, prefer `pnpm`.
 
 <!-- ai-guidelines section end: hosting-platform -->
 
-<!-- ai-guidelines section start: updating-dependencies -->
+<!-- ai-guidelines section start: dependencies -->
 
-### Updating dependencies
+### Dependencies
+
+If the project's package manager lets you choose which dependencies may run build scripts (for example, with `allowBuilds` in pnpm):
+
+- only allow them for packages that strictly need them, and only for specific versions, as few as possible (usually one or a few);
+- add a comment with the reason for every package you allow or deny.
+
+#### Updating dependencies
 
 If you're asked to update dependencies, update them one by one, but group closely related ones (like `vitest` and `@vitest/*`).
+If a minimum release age is enforced, you may make exceptions for specific versions, but first check them closely for signs of a supply chain attack, like new build scripts or obfuscated code.
 With each update, remove dependency rules that the new version no longer needs, like minimum release age exceptions, overrides, patches, etc.
 If there are several updates, you may commit each one, *but only them* - this is a deliberate exception to the rule against committing without being asked.
 
 Start the commit header of each update, including the ones you only suggest, with ``chore(deps): update `package-name` to v<version>`` (unless a different commit style is used).
 You may use another conventional commit type, like `fix`, `feat`, etc., if it makes more sense, and say what has changed in the commit header.
 
-<!-- ai-guidelines section end: updating-dependencies -->
+<!-- ai-guidelines section end: dependencies -->
 
 ## Testing tools, linters and other QA tools
 
