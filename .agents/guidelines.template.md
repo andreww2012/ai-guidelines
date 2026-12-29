@@ -54,7 +54,8 @@ In Russian, prefer `ё` over `е`.
 In comments and docs, strictly avoid naming symbols (variables), commands, files, etc. unless the reader needs the name.
 If the entity is renamed, the reference becomes stale.
 
-Code, comments, docs and other work artifacts must make sense without the session context: don't write anything that can't be understood without it, like `// as requested`, `// now uses X instead of Y` or mentions of earlier attempts.
+Code, comments, docs, commit messages and any other work artifacts must make sense without the session context.
+Don't write comments like `// as requested` or `// now uses X instead of Y`, and don't mention earlier attempts or anything the reader can't identify.
 
 Wrap all technical names, code snippets and the like in backticks.
 
