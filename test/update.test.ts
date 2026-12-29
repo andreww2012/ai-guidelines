@@ -160,6 +160,19 @@ describe('updateDocument', () => {
     );
   });
 
+  it('keeps the built-in sections left out of the document', async () => {
+    await fs.writeFile(
+      'project/ai.md',
+      `${CHANGED_GUIDELINES}\n<!-- ai-guidelines section excluded: typescript -->\n`,
+    );
+
+    await expect(updateDocument('guidelines', {path: 'ai.md', cwd: 'project'})).resolves.toBe(true);
+
+    await expect(readFileSafe('project/ai.md')).resolves.toBe(
+      await readDocument('guidelines', {excludedSections: ['typescript']}),
+    );
+  });
+
   it('resolves to false if the document is up to date', async () => {
     const content = await readDocument('guidelines');
     await fs.writeFile('project/ai.md', content);

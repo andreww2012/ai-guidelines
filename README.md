@@ -1,15 +1,25 @@
 # AI guidelines [![npm](https://img.shields.io/npm/v/@andreww2012/ai-guidelines)](https://npmx.dev/@andreww2012/ai-guidelines)
 
 Generic [guidelines](./.agents/guidelines.md) for AI coding agents: communication, code, workflow and tooling.
-Rules for specific tools (currently only Vue) are in [extra sections](./.agents/guidelines), which you can add to the guidelines.
+Rules that not every project needs are in optional sections of two kinds, and a copy of the guidelines can go without them:
+
+- **Built-in sections** are for most projects:
+  - TypeScript
+  - Writing on the hosting platform
+  - Updating dependencies
+- **Extra sections** are for some projects:
+  - Frontend
+  - Vue
+  - Changesets
 
 ## Usage
 
 There are two ways to use the guidelines in your project:
 
 - **Copy the file** into your project and link it from `AGENTS.md`.
-  You can change your copy as you like.
+  You can choose its optional sections and change your copy as you like.
 - **Link the file on GitHub** from `AGENTS.md`.
+  It has all optional sections.
   The agent downloads the file itself, so it needs network access.
   The link has the package version, so its content stays the same.
 
@@ -23,10 +33,10 @@ pnpm dlx @andreww2012/ai-guidelines setup
 
 With other package managers, use `npx`, `yarn dlx` or `bunx` instead of `pnpm dlx`. <!-- cspell:disable-line -->
 
-It asks how to link the guidelines, where to save them and which extra sections to add, then adds the instructions to the beginning of `AGENTS.md` (or creates it).
+It asks how to link the guidelines, then adds the instructions to the beginning of `AGENTS.md` (or creates it).
 If `AGENTS.md` already exists, it asks before changing it.
-The extra sections for the dependencies in `package.json` are selected by default.
-They are added to the copy of the guidelines, or linked from `AGENTS.md` if you link the guidelines on GitHub.
+For a copy, it also asks where to save it and which optional sections to include.
+The built-in sections and the extra sections for the dependencies in `package.json` are selected by default.
 
 To update your copy to the latest version:
 
@@ -34,7 +44,7 @@ To update your copy to the latest version:
 pnpm dlx @andreww2012/ai-guidelines update guidelines
 ```
 
-It keeps the extra sections that the copy has.
+It keeps the extra sections that the copy has and doesn't bring back the built-in sections that were left out of it.
 If the file has uncommitted changes, it asks before overwriting them.
 Pass `--path` if you saved the file outside of `.agents`.
 Run the CLI with `--help` to see all commands and flags.
@@ -52,6 +62,8 @@ await setupGuidelines();
 await setupGuidelines({link: 'remote'});
 // Adds only the passed extra sections instead of the ones for the dependencies
 await setupGuidelines({extraSections: ['vue']});
+// Leaves the passed built-in sections out of the copy
+await setupGuidelines({excludedSections: ['typescript']});
 // Resolves to `false` if the copy is already up to date
 await updateDocument('guidelines');
 ```
@@ -82,21 +94,19 @@ Replace `VERSION` below with the package version you want to use (for example, t
    Follow them in everything you do, even when you are only answering a question.
    ```
 
-To add an extra section, replace its comment in your copy, like `<!-- ai-guidelines section: vue -->`, with the content of its file from [`.agents/guidelines`](./.agents/guidelines).
-Lower its headings to fit the section, so that `# Vue` becomes `#### Vue`.
+To leave out an optional section, delete it from your copy.
+If you plan to use the `update` command, put a comment like `<!-- ai-guidelines section excluded: typescript -->` in place of a built-in section, so that the command doesn't bring it back.
 
 To get updates, compare your copy with the newer version and update the version in the source link.
 
 #### Link to the file
 
-Link the raw version of the file from `AGENTS.md`:
+Link the raw file from `AGENTS.md`:
 
 ```md
 Before your first response, you MUST read [the project guidelines](https://raw.githubusercontent.com/andreww2012/ai-guidelines/@andreww2012/ai-guidelines@VERSION/.agents/guidelines.md) in full.
 Follow them in everything you do, even when you are only answering a question.
 ```
-
-To add extra sections, link them in the same sentence, like `read [the project guidelines](...) and [the Vue guidelines](.../.agents/guidelines/vue.md) in full`.
 
 To get updates, change the version.
 
@@ -105,9 +115,11 @@ To get updates, change the version.
 - `nr build` builds the CLI and the library into `dist`, `node dist/cli.mjs` runs the CLI
 - `nr t` runs the tests
 - `nr test` runs all checks and the tests
+- `nr guidelines:gen` regenerates the guidelines from their sources (the pre-commit hook does it too)
 - `nr ch` adds a [changeset](https://github.com/changesets/changesets) for the next release
 - `nr contrib:add <GitHub login> <contribution types>` adds a contributor to the list below and commits the change
 
+The guidelines are generated from [`.agents/guidelines.template.md`](./.agents/guidelines.template.md) and the extra sections in [`.agents/guidelines`](./.agents/guidelines), so change these files and not the guidelines themselves.
 Links to the documents use the git tag that changesets creates on publish, like `@andreww2012/ai-guidelines@1.0.0`.
 The hash of the last commit that changed `.agents` is saved at build time.
 CI publishes the package to npm when a release pull request created by changesets is merged.

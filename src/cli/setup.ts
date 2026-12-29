@@ -1,7 +1,7 @@
 import * as prompts from '@clack/prompts';
-import {EXTRA_SECTIONS, EXTRA_SECTION_TITLES, getDocumentPath} from '../documents.ts';
+import {BUILT_IN_SECTIONS, EXTRA_SECTIONS, SECTION_TITLES, getDocumentPath} from '../documents.ts';
 import {AGENTS_FILE, detectExtraSections, setupGuidelines} from '../setup.ts';
-import {pathExistsSync} from '../utils.ts';
+import {arrayIncludes, pathExistsSync} from '../utils.ts';
 import {AbortError, confirmProjectRoot, handleCancel} from './utils.ts';
 
 const confirmPrepending = async () => {
@@ -16,6 +16,27 @@ const confirmPrepending = async () => {
 };
 
 const DEFAULT_GUIDELINES_PATH = getDocumentPath('guidelines');
+
+const chooseSections = async () => {
+  const detectedExtraSections = await detectExtraSections();
+  const sections = handleCancel(
+    await prompts.multiselect({
+      message: 'Which optional sections to include in the guidelines?',
+      options: [...BUILT_IN_SECTIONS, ...EXTRA_SECTIONS].map((section) => ({
+        value: section,
+        label: SECTION_TITLES[section],
+        ...(arrayIncludes(detectedExtraSections, section) && {hint: 'found in package.json'}),
+      })),
+      initialValues: [...BUILT_IN_SECTIONS, ...detectedExtraSections],
+      required: false,
+    }),
+  );
+
+  return {
+    extraSections: EXTRA_SECTIONS.filter((section) => sections.includes(section)),
+    excludedSections: BUILT_IN_SECTIONS.filter((section) => !sections.includes(section)),
+  };
+};
 
 export const setup = async () => {
   prompts.intro('Set up the AI guidelines');
@@ -52,19 +73,8 @@ export const setup = async () => {
         )
       : undefined;
 
-  const detectedExtraSections = await detectExtraSections();
-  const extraSections = handleCancel(
-    await prompts.multiselect({
-      message: 'Which extra sections to add to the guidelines?',
-      options: EXTRA_SECTIONS.map((section) => ({
-        value: section,
-        label: EXTRA_SECTION_TITLES[section],
-        ...(detectedExtraSections.includes(section) && {hint: 'found in package.json'}),
-      })),
-      initialValues: detectedExtraSections,
-      required: false,
-    }),
-  );
+  // The linked file always has all sections
+  const sections = link === 'local' ? await chooseSections() : undefined;
 
   // The files could have been created while the user was answering
   if (!hadAgentsFile && pathExistsSync(AGENTS_FILE)) {
@@ -75,7 +85,7 @@ export const setup = async () => {
     throw new AbortError(`${guidelinesPath} already exists`);
   }
 
-  await setupGuidelines({link, path: guidelinesPath, extraSections});
+  await setupGuidelines({link, path: guidelinesPath, ...sections});
 
   prompts.outro(
     guidelinesPath ? `Saved ${guidelinesPath} and linked it from ${AGENTS_FILE}` : 'Done',

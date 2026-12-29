@@ -38,12 +38,16 @@ post-rewrite:
       run: 'if [ {1} = rebase ]; then pnpm install; fi'
 
 pre-commit:
-  parallel: true
+  # Not parallel, as both commands stage files and git allows only one index writer at a time
   skip: [merge, rebase]
   commands:
     oxfmt:
       run: pnpm exec oxfmt --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true
+    full-guidelines:
+      glob: '.agents/{guidelines*.md,guidelines/*.md}'
+      # `stage_fixed` would only stage the files from `glob` that are already staged
+      run: pnpm run guidelines:gen --fail-on-hand-edits && git add .agents/guidelines.md
 
 commit-msg:
   commands:

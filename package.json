@@ -32,7 +32,7 @@
   "bin": "dist/cli.mjs",
   "files": [
     ".agents/guidelines",
-    ".agents/guidelines.md",
+    ".agents/guidelines.template.md",
     "dist"
   ],
   "scripts": {
@@ -69,7 +69,8 @@
     "ch": "changeset add --message \"___REPLACE_ME___\"",
     "release": "changeset publish",
     "contrib:add": "all-contributors add",
-    "contrib:gen": "all-contributors generate"
+    "contrib:gen": "all-contributors generate",
+    "guidelines:gen": "node scripts/generate-full-guidelines.ts"
   },
   "dependencies": {
     "@clack/prompts": "1.9.1",

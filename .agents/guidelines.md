@@ -94,13 +94,6 @@ For example, a utility that does the same as `typeof x === 'number'` is not wort
   The full word must mean the same thing: for example, `arguments` can't be a variable name in strict mode code, but `parameters` is not a valid substitute for `args`, because it means something else.
   Add, say, a trailing underscore (`arguments_`) instead.
 - Never omit curly braces around blocks (like `if`, `else`, etc.).
-- Let the type system infer types whenever possible: prefer implicit/inferred return types.
-  Especially avoid having both an explicit return type and an unsafe cast of the return value in the same function.
-
-  But:
-  - An explicit return type is fine when it saves casting other returned values.
-  - A type annotation is fine when it gives useful IDE autocomplete.
-    The most common case: a variable that is later assigned to a property with a complex type (like an object) should get a type annotation, even though the assignment is type-checked without it.
 - Don't `export` symbols that are neither used in other files nor part of the public API.
   In other words, never add an `export` that changes nothing.
 - When you import a module dynamically, take the exports you need from it right there, and don't return or pass on the whole module, unless there is no other way.
@@ -152,6 +145,13 @@ For example, a utility that does the same as `typeof x === 'number'` is not wort
 
 ### TypeScript
 
+- Let the type system infer types whenever possible: prefer implicit/inferred return types.
+  Especially avoid having both an explicit return type and an unsafe cast of the return value in the same function.
+
+  But:
+  - An explicit return type is fine when it saves casting other returned values.
+  - A type annotation is fine when it gives useful IDE autocomplete.
+    The most common case: a variable that is later assigned to a property with a complex type (like an object) should get a type annotation, even though the assignment is type-checked without it.
 - Do your best to avoid `any` and type casting (`as ...`) in favor of `unknown` or other clever workarounds.
   Safe type casting exceptions: `as unknown`, `as const`, `satisfies T as T`.
 - Prefer `Record<string, unknown>` over the `object` type as the former is usually simpler to reason about.
@@ -161,6 +161,7 @@ For example, a utility that does the same as `typeof x === 'number'` is not wort
 - Don't write a type predicate (`value is T`) if TypeScript infers the same one.
 - Beware that a type predicate also narrows the `false` branch.
   If a value that already has the type `T` fails the check, it becomes `never` there - this is likely not intended.
+- TypeScript checkers don't report type errors in files with a `@ts-nocheck` comment, so check such files in other ways.
 
 ### Style
 
@@ -205,7 +206,19 @@ For containers with dynamic text, use `overflow-wrap: anywhere` unless you genui
 
 Keep Tailwind classes in markup, not in script strings: tools usually can't lint, sort or check them there.
 
-<!-- ai-guidelines section: vue -->
+### Vue
+
+- Move static variables into a separate non-setup `<script>` block in Vue SFCs for performance (if there are only type declarations to move, this won't change anything).
+- Do use inline composables: <https://alexop.dev/posts/inline-vue-composables-refactoring>
+- Prefer `shallowRef` over `ref`, but only when that actually makes a difference (for example, `shallowRef(false)` does not).
+- Avoid `reactive`; only use it when strictly necessary.
+- Don't add `| null` as a possible type for refs for no reason - usually implicit `undefined` works just fine.
+- Prefer `useTemplateRef` if it's available, and prefer not to add an explicit type parameter to it.
+- Don't end an element's text with whitespace, including a line break before the closing tag: Vue keeps it as a space, which some browsers show when the text is selected.
+  The same goes for whitespace before an element that may not render or be visible (`v-if`, `v-show`, etc.): move the space inside it, like `{{ label }}<span v-if="..."> (optional)</span>`.
+  If the element has nothing but text, also start the text right after the opening tag.
+- In runtime props declarations (not type-based), always set `required: true|false` explicitly, and give every non-required prop a `default`.
+- Don't put HTML comments at the root of `<template>`: Vue keeps them only in dev mode, where they make the component a fragment.
 
 ## Workflow
 
@@ -225,12 +238,6 @@ Some package managers, for example pnpm, allow free text before the diff in a pa
 This is a good place for these comments.
 
 If you find likely bugs in dependencies, mention them at the end of your work.
-If the user asks you to draft an issue, draft it in the same session (NEVER send it to the Internet):
-
-- in raw Markdown, with the issue title and body in separate code blocks (one block per field if the issue template has several fields);
-- with *minimal* text and a *minimal* reproduction;
-- with the "Writing on the hosting platform" rules applied;
-- with a direct link where the issue can be reported, shown as a plain URL, before the issue text.
 
 Before running any non-trivial command, check the machine's free resources, primarily RAM and CPU.
 Based on that, decide how to run such commands: in parallel, one by one, etc.
@@ -291,6 +298,15 @@ Find out:
 Use the contribution rules, issue templates, recent issues, and maintainer replies as sources.
 If you cannot find this information, assume maintainers are busy people who do not trust AI content: be short and specific, and include only facts you verified.
 
+#### Issue drafts
+
+If the user asks you to draft an issue, draft it in the same session (NEVER send it to the Internet):
+
+- in raw Markdown, with the issue title and body in separate code blocks (one block per field if the issue template has several fields);
+- with *minimal* text and a *minimal* reproduction;
+- with the "Writing on the hosting platform" rules applied;
+- with a direct link where the issue can be reported, shown as a plain URL, before the issue text.
+
 #### Other
 
 If you have to describe the environment (issue templates often require it), leave out sensitive details like the OS name/version, unless they actually matter.
@@ -320,8 +336,6 @@ The commonly used tools are as follows (may and will vary depending on the proje
 Some tools may only run in CI (for example, the `lychee` link checker), so check its config too.
 Run them locally anyway, unless it's impossible (not installed, wrong platform) or takes too much time, memory or CPU.
 If you skip a tool, say so.
-
-Note: TypeScript checkers don't report type errors in files with a `@ts-nocheck` comment, so check such files in other ways.
 
 Don't treat a linter rule as a source of truth: quite often it is wrong (rules have false positives or may be misconfigured).
 So before fixing a linter report, always weigh all options INCLUDING disabling the rule for this line (or, much more rarely, for the entire file): that may be more correct than changing the code.

@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import packageJson from '../package.json' with {type: 'json'};
 import {setup} from '../src/cli/setup.ts';
-import {getInstruction, readDocument} from '../src/documents.ts';
+import {BUILT_IN_SECTIONS, getInstruction, readDocument} from '../src/documents.ts';
 import {setupGuidelines} from '../src/setup.ts';
 import {pathExistsSync, readFileSafe, writeJsonFile} from '../src/utils.ts';
 import {enterTemporaryDirectory, leaveTemporaryDirectory, runWithAnswers} from './helpers.ts';
@@ -12,7 +12,7 @@ vi.mock('@clack/prompts', async () => (await import('./helpers.ts')).promptsMock
 
 const EXISTING_AGENTS_FILE_CONTENT = '# Project\n';
 
-const NO_EXTRA_SECTIONS = ['extra sections', []] as const;
+const ONLY_BUILT_IN_SECTIONS = ['optional sections', BUILT_IN_SECTIONS] as const;
 
 const writeVuePackageJson = (directory = '.') =>
   writeJsonFile(path.join(directory, 'package.json'), {devDependencies: {vue: '3.5.0'}});
@@ -33,7 +33,6 @@ describe('setup', () => {
     await runWithAnswers(setup, [
       ['not the project root', true],
       ['link the guidelines', 'remote'],
-      NO_EXTRA_SECTIONS,
     ]);
 
     expect(pathExistsSync('AGENTS.md')).toBe(true);
@@ -53,7 +52,7 @@ describe('setup', () => {
     await runWithAnswers(setup, [
       ['link the guidelines', 'local'],
       ['Where to save', '.agents/guidelines.md'],
-      NO_EXTRA_SECTIONS,
+      ONLY_BUILT_IN_SECTIONS,
     ]);
 
     await expect(readFileSafe('AGENTS.md')).resolves.toBe(
@@ -75,15 +74,17 @@ describe('setup', () => {
     await runWithAnswers(setup, [
       ['link the guidelines', 'local'],
       ['Where to save', 'docs/ai.md'],
-      NO_EXTRA_SECTIONS,
+      ONLY_BUILT_IN_SECTIONS,
     ]);
 
     await expect(readFileSafe('AGENTS.md')).resolves.toBe(getInstruction('./docs/ai.md'));
     await expect(readFileSafe('docs/ai.md')).resolves.toBe(await readDocument('guidelines'));
   });
 
-  it('links the remote guidelines', async () => {
-    await runWithAnswers(setup, [['link the guidelines', 'remote'], NO_EXTRA_SECTIONS]);
+  it('links the remote guidelines without asking about sections', async () => {
+    await writeVuePackageJson();
+
+    await runWithAnswers(setup, [['link the guidelines', 'remote']]);
 
     await expect(readFileSafe('AGENTS.md')).resolves.toBe(
       getInstruction(
@@ -100,7 +101,7 @@ describe('setup', () => {
       ['link the guidelines', 'local'],
       ['AGENTS.md already exists', true],
       ['Where to save', '.agents/guidelines.md'],
-      NO_EXTRA_SECTIONS,
+      ONLY_BUILT_IN_SECTIONS,
     ]);
 
     await expect(readFileSafe('AGENTS.md')).resolves.toBe(
@@ -133,7 +134,7 @@ describe('setup', () => {
           return '.agents/guidelines.md';
         },
       ],
-      NO_EXTRA_SECTIONS,
+      ONLY_BUILT_IN_SECTIONS,
       ['AGENTS.md already exists', true],
     ]);
 
@@ -153,7 +154,7 @@ describe('setup', () => {
             return '.agents/guidelines.md';
           },
         ],
-        NO_EXTRA_SECTIONS,
+        ONLY_BUILT_IN_SECTIONS,
         ['AGENTS.md already exists', false],
       ]),
     ).rejects.toThrow('Aborted');
@@ -166,7 +167,7 @@ describe('setup', () => {
     await runWithAnswers(setup, [
       ['link the guidelines', 'local'],
       ['Where to save', '.agents/guidelines.md'],
-      ['extra sections', ['vue']],
+      ['optional sections', [...BUILT_IN_SECTIONS, 'vue']],
     ]);
 
     await expect(readFileSafe('.agents/guidelines.md')).resolves.toBe(
@@ -174,34 +175,32 @@ describe('setup', () => {
     );
   });
 
-  it('preselects the extra sections for the dependencies in package.json', async () => {
+  it('leaves the built-in sections that were not chosen out of the copy', async () => {
+    await runWithAnswers(setup, [
+      ['link the guidelines', 'local'],
+      ['Where to save', '.agents/guidelines.md'],
+      ['optional sections', ['typescript']],
+    ]);
+
+    await expect(readFileSafe('.agents/guidelines.md')).resolves.toBe(
+      await readDocument('guidelines', {
+        excludedSections: ['hosting-platform', 'updating-dependencies'],
+      }),
+    );
+  });
+
+  it('preselects the built-in sections and the extra sections for the dependencies in package.json', async () => {
     await writeVuePackageJson();
 
     await runWithAnswers(setup, [
       ['link the guidelines', 'local'],
       ['Where to save', '.agents/guidelines.md'],
-      ['extra sections', ({initialValues = []}) => initialValues],
+      ['optional sections', ({initialValues = []}) => initialValues],
     ]);
 
     await expect(readFileSafe('.agents/guidelines.md')).resolves.toBe(
-      await readDocument('guidelines', {extraSections: ['vue']}),
+      await readDocument('guidelines', {extraSections: ['frontend', 'vue']}),
     );
-  });
-
-  it('links the chosen extra sections with the remote guidelines', async () => {
-    await runWithAnswers(setup, [
-      ['link the guidelines', 'remote'],
-      ['extra sections', ['vue']],
-    ]);
-
-    const rawUrl = `https://raw.githubusercontent.com/andreww2012/ai-guidelines/${tag}/.agents`;
-
-    await expect(readFileSafe('AGENTS.md')).resolves.toBe(
-      `Before your first response, you MUST read [the project guidelines](${rawUrl}/guidelines.md) and [the Vue guidelines](${rawUrl}/guidelines/vue.md) in full.
-Follow them in everything you do, even when you are only answering a question.
-`,
-    );
-    expect(pathExistsSync('.agents')).toBe(false);
   });
 
   it('does not accept a path to an existing file', async () => {
@@ -227,7 +226,7 @@ Follow them in everything you do, even when you are only answering a question.
             return 'guidelines.md';
           },
         ],
-        NO_EXTRA_SECTIONS,
+        ONLY_BUILT_IN_SECTIONS,
         [
           'AGENTS.md already exists',
           async () => {
@@ -271,15 +270,24 @@ describe('setupGuidelines', () => {
     expect(pathExistsSync('project/.agents')).toBe(false);
   });
 
-  it('adds the extra sections for the dependencies in package.json by default', async () => {
-    await writeVuePackageJson('project');
+  it.each([
+    ['vue', ['frontend', 'vue']],
+    ['nuxt', ['frontend', 'vue']],
+    ['react', ['frontend']],
+    ['sass', ['frontend']],
+    ['@changesets/cli', ['changesets']],
+  ] as const)(
+    'adds the extra sections for %s in package.json by default',
+    async (packageName, extraSections) => {
+      await writeJsonFile('project/package.json', {devDependencies: {[packageName]: '1.0.0'}});
 
-    await setupGuidelines({cwd: 'project'});
+      await setupGuidelines({cwd: 'project'});
 
-    await expect(readFileSafe('project/.agents/guidelines.md')).resolves.toBe(
-      await readDocument('guidelines', {extraSections: ['vue']}),
-    );
-  });
+      await expect(readFileSafe('project/.agents/guidelines.md')).resolves.toBe(
+        await readDocument('guidelines', {extraSections}),
+      );
+    },
+  );
 
   it('adds only the passed extra sections', async () => {
     await writeVuePackageJson('project');
@@ -288,6 +296,14 @@ describe('setupGuidelines', () => {
 
     await expect(readFileSafe('project/.agents/guidelines.md')).resolves.toBe(
       await readDocument('guidelines'),
+    );
+  });
+
+  it('leaves the passed built-in sections out of the copy', async () => {
+    await setupGuidelines({excludedSections: ['typescript'], cwd: 'project'});
+
+    await expect(readFileSafe('project/.agents/guidelines.md')).resolves.toBe(
+      await readDocument('guidelines', {excludedSections: ['typescript']}),
     );
   });
 

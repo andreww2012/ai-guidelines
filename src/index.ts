@@ -1,7 +1,9 @@
+export {documentsCommitHash} from './commit-hash.ts';
 export {
+  BUILT_IN_SECTIONS,
+  type BuiltInSectionName,
   DOCUMENTS,
   type DocumentName,
-  documentsCommitHash,
   EXTRA_SECTIONS,
   type ExtraSectionName,
   getDocumentPath,
