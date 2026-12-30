@@ -1,5 +1,34 @@
 # @andreww2012/ai-guidelines
 
+## 0.4.0
+
+### Minor Changes
+
+- [`590f3ce`](https://github.com/andreww2012/ai-guidelines/commit/590f3ce617693617d2de3e569670f41a527eef93) - Added all optional sections, including the extra ones, to `.agents/guidelines.md`, so a single link gives all the rules. With the remote link, `setup` and `setupGuidelines` no longer link the extra sections one by one, and `getInstruction` no longer takes them
+
+- [`590f3ce`](https://github.com/andreww2012/ai-guidelines/commit/590f3ce617693617d2de3e569670f41a527eef93) - Made some sections of the guidelines optional. TypeScript, Writing on the hosting platform and Dependencies can be left out of a copy (the `excludedSections` option in code), and the Frontend and Changesets rules became extra sections like Vue. The `setup` command now asks which sections to include
+
+### Patch Changes
+
+- [`7d31546`](https://github.com/andreww2012/ai-guidelines/commit/7d3154623d49aaa9a95c6f5d399fe5b947c13612) - Guidelines:
+  
+  - Clarified that commit messages must also make sense without the context of the agent's session
+
+- [`d4c3d45`](https://github.com/andreww2012/ai-guidelines/commit/d4c3d452e79bea7b95e0ed255160a7d5d7be8fa2) - Guidelines:
+  
+  - Added a rule to follow the guidelines for the whole session, even after context compaction
+  - Added a rule against type predicates that TypeScript infers automatically
+  - Added a rule not to assume that commands run in the `bash` shell
+  - Clarified that the AI disclosure preamble is required even in projects that allow unmarked AI content
+  - The AI disclosure preamble is now a plain line instead of a note block and can say on whose behalf the content was written
+  - The Vue runtime props rule now also requires a `default` for non-required props
+
+- [`1e92d67`](https://github.com/andreww2012/ai-guidelines/commit/1e92d6767a6c845b8eb2341dc5d28779cc3e306e) - Guidelines:
+  
+  - Added rules on how to allow build scripts of dependencies
+  - Allowed exceptions to the minimum release age of dependencies after a closer security check
+  - Renamed the "Updating dependencies" section to "Dependencies"
+
 ## 0.3.1
 
 ### Patch Changes
